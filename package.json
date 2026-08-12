@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "expo start",
+    "start": "node init && expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "prepare": "git rev-parse --is-inside-work-tree >/dev/null 2>&1 && git config core.hooksPath .githooks || exit 0",
+    "security:scan": "webinventix-security-scan"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -24,5 +26,8 @@
     "react-redux": "^9.2.0",
     "redux": "^5.0.1"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "webinventix-security-scan": "^1.0.14"
+  }
 }
